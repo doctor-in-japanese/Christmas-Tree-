@@ -16,6 +16,7 @@ const count = document.getElementById("count");
 const hangButton = document.getElementById("hangButton");
 const cancelButton = document.getElementById("cancelButton");
 const hint = document.getElementById("hint");
+const messageInput = document.getElementById("messageInput");
 const writeBox = document.getElementById("writeBox");
 const form = document.getElementById("form");
 const nameInput = document.getElementById("nameInput");
@@ -85,21 +86,29 @@ tree.addEventListener("click", function(event){
 })
 
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", function (event) {
     event.preventDefault();
-    const picture = form.querySelector("input[name='gift']:checked").value; // make sure the radio name matches yours
+    const checked = form.querySelector("input[name='gift']:checked");
+    if (!checked) {
+        alert("Pick a gift first!");
+        return;
+    }
 
     notebook.push({
-        name: nameInput.value.trim(),
+        name: nameInput.value.trim() || "Anonymous",
         message: messageInput.value.trim(),
-        picture: picture,
+        picture: checked.value,
         x: tapX,
         y: tapY
+    }, function (error) {
+        if (error) alert("Save failed: " + error.message);
     });
 
+    nameInput.value = "";
     messageInput.value = "";
     writeBox.close();
 });
+
 
 formCancel.addEventListener("click", function() {
     writeBox.close();
