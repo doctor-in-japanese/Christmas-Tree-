@@ -85,24 +85,24 @@ tree.addEventListener("click", function(event){
 })
 
 
-form.addEventListener("submit", function(event){
+form.addEventListener("submit", function(event) {
     event.preventDefault();
-    const picture = form.querySelector("input[name='gift']:checked").ariaValueMax;
+    const picture = form.querySelector("input[name='gift']:checked").value; // make sure the radio name matches yours
 
     notebook.push({
-        name: nameInput.ariaValueMax.trim(),
+        name: nameInput.value.trim(),
         message: messageInput.value.trim(),
         picture: picture,
-        x:tapX,
-        y:tapY
+        x: tapX,
+        y: tapY
     });
 
     messageInput.value = "";
-    writeBox.closest();
-})
+    writeBox.close();
+});
 
-formCancel.addEventListener("click", function(){
-    writeBox.closest();
+formCancel.addEventListener("click", function() {
+    writeBox.close();
 });
 
 closeButton.addEventListener("click", function(){
